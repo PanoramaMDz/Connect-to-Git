@@ -1,0 +1,37 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "n8n: MyDealz Workflow testen",
+      "type": "shell",
+      "command": "bash ${workspaceFolder}/scripts/test-mydealz-workflow.sh",
+      "group": "test",
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "n8n: MyDealz Workflow mit URL testen",
+      "type": "shell",
+      "command": "bash ${workspaceFolder}/scripts/test-mydealz-workflow.sh \"${input:dealUrl}\"",
+      "group": "test",
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      },
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "dealUrl",
+      "type": "promptString",
+      "description": "MyDealz Deal-URL eingeben",
+      "default": "https://www.mydealz.de/deals/beispiel"
+    }
+  ]
+}
